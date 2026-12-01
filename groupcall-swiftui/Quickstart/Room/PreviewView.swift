@@ -56,11 +56,21 @@ struct PreviewView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
+                        .disabled(!Self.canClose(isEntering: isEntering))
                 }
             }
             .errorAlert($errorMessage)
         }
         .tint(Theme.purple)
+        .interactiveDismissDisabled(!Self.canClose(isEntering: isEntering))
+    }
+
+    /// Whether the user can close the preview with Cancel or by swiping it down.
+    ///
+    /// Not while entering: the room would be entered after the preview is gone, and the user would stay in the room,
+    /// sending audio and video, without the room screen to leave it.
+    nonisolated static func canClose(isEntering: Bool) -> Bool {
+        !isEntering
     }
 
     private func checkbox(_ title: String, isOn: Binding<Bool>) -> some View {
