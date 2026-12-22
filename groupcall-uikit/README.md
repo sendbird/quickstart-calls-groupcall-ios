@@ -62,6 +62,8 @@ SendBirdCall.configure(appId: appId)
 
 Enter the `APP_ID` of your Sendbird application created earlier, the `user_id` of a test user and, if your application requires it, an access token.
  
+If you sign in with an access token, leave guest login disabled. To sign in with only a user ID, [enable guest login for your test application](../README.md#configure-guest-login). New applications disable it by default.
+
 ### Install and run the sample app
 
 1. Open `Quickstart.xcodeproj` in this folder with Xcode. Xcode resolves the `SendBirdCalls` package automatically through Swift Package Manager.
