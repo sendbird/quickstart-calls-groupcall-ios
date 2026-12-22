@@ -49,6 +49,8 @@ The UIKit sample in [`groupcall-uikit/`](../groupcall-uikit) uses the same bundl
 
 ### Sign in
 
+If you sign in with an access token, leave guest login disabled. To sign in with only a user ID, [enable guest login for your test application](../README.md#configure-guest-login). New applications disable it by default.
+
 Enter the Sendbird application ID, a user ID, and an access token if your application requires one. The app configures Sendbird Calls with the application ID each time you sign in.
 
 To always use your own application ID, call `SendBirdCall.configure(appId:)` with it in `AuthService.signIn(_:)`, and remove the application ID field from `SignInView`.
