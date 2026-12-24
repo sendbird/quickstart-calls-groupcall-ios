@@ -60,9 +60,9 @@ The sample asks for the application ID on the sign-in screen. `SignInViewControl
 SendBirdCall.configure(appId: appId)
 ```
 
-Enter the `APP_ID` of your Sendbird application created earlier, the `user_id` of a test user and, if your application requires it, an access token.
+Enter the `APP_ID` of your Sendbird application created earlier, the `user_id` of a test user, and the access token of that user.
  
-If you sign in with an access token, leave guest login disabled. To sign in with only a user ID, [enable guest login for your test application](../README.md#configure-guest-login). New applications disable it by default.
+New applications reject a sign-in without an access token. To create test users with tokens, see [Configure your application](../README.md#configure-your-application).
 
 ### Install and run the sample app
 
