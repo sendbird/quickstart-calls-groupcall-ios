@@ -31,6 +31,8 @@ class SignInViewController: UIViewController {
             return
         }
         
+        // A new Sendbird application requires the user's access token. In production, get it from your own server,
+        // which issues it with the Platform API. Never put a Platform API token in the app.
         let accessToken = accessTokenTextField.text
         
         SendBirdCall.configure(appId: appId)
