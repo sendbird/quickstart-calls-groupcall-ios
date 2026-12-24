@@ -26,7 +26,7 @@ struct SignInView: View {
             VStack(spacing: 16) {
                 InputField(placeholder: "Application ID", text: $input.appId)
                 InputField(placeholder: "User ID", text: $input.userId)
-                InputField(placeholder: "Access token (optional)", text: $input.accessToken)
+                InputField(placeholder: "Access token (optional)", text: $input.accessToken, isSecure: true)
             }
             .padding(.top, 34)
             Button("Sign in") { signIn() }
