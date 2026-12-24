@@ -37,6 +37,8 @@ struct SignInInput {
     func validated() throws -> SignInCredential {
         guard let appId = appId.collapsed else { throw ValidationError.invalidAppId }
         guard let userId = userId.collapsed else { throw ValidationError.invalidUserId }
+        // A new Sendbird application requires the user's access token. In production, get it from your own server,
+        // which issues it with the Platform API. Never put a Platform API token in the app.
         return SignInCredential(appId: appId, userId: userId, accessToken: accessToken.collapsed)
     }
 }
